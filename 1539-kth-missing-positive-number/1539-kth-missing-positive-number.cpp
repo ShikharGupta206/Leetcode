@@ -1,29 +1,22 @@
-
 class Solution {
 public:
     int findKthPositive(vector<int>& arr, int k) {
-        vector<int> temp;
-        int n = arr.size();
-
-        for(int i = 1; i < arr[0]; i++) {
-            temp.push_back(i);
-        }
-
-        for(int i = 1; i < n; i++) {
-            int x = arr[i] - arr[i-1];
-
-            for(int j = 1; j < x; j++) {
-                temp.push_back(arr[i-1] + j);
+        int n=arr.size();
+        int low=0;
+        int high=n-1;
+        while(low<=high){
+            int mid=(low+high)/2;
+            int missing=arr[mid]-(mid+1);
+            // Subtracting the indexes 7-4=3 missing numbers
+            if(missing<k){
+                low=mid+1;
             }
+            else{
+                high=mid-1;
+            }
+            
         }
-
-        int last = arr[n-1] + 1;
-
-        while(temp.size() < k) {
-            temp.push_back(last);
-            last++;
-        }
-
-        return temp[k-1];
+        return low+k;
+        // A full derivation in the copy
     }
 };
