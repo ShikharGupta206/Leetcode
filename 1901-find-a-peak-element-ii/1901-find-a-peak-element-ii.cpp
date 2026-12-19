@@ -1,155 +1,34 @@
 class Solution {
 public:
+int find(vector<vector<int>> &mat,int n,int m,int col){
+    int maxvalue=-1;
+    int index=-1;
+    for(int i=0;i<n;i++){
+        if(mat[i][col]>maxvalue){
+            maxvalue=mat[i][col];
+            index=i;
+        }
+    }
+    return index;
+}
     vector<int> findPeakGrid(vector<vector<int>>& mat) {
-        
         int n=mat.size();
         int m=mat[0].size();
-        for(int i=0;i<n;i++){
-            for(int j=0;j<m;j++){
-                if(j+1<m){
-                    if(mat[i][j]>mat[i][j+1]){
-                        if(i+1<n){
-                            if(mat[i][j]>mat[i+1][j]){
-                                if(j-1>=0){
-                                    if(mat[i][j]>mat[i][j-1]){
-                                        if(i-1>=0){
-                                            if(mat[i][j]>mat[i-1][j]){
-                                                return {i,j};
-                                            }
-                                            
-                                        }
-                                        else{
-                                            if(mat[i][j]>-1){
-                                                return {i,j};
-                                            }
-                                        }
-                                    }
-                                }
-                                else{
-                                    if(mat[i][j]>-1){
-                                        if(i-1>=0){
-                                            if(mat[i][j]>mat[i-1][j]){
-                                                return {i,j};
-                                            }
-                                            
-                                        }
-                                        else{
-                                            if(mat[i][j]>-1){
-                                                return{i,j};
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                        else{
-                            if(mat[i][j]>-1){
-                                if(j-1>=0){
-                                    if(mat[i][j]>mat[i][j-1]){
-                                        if(i-1>=0){
-                                            if(mat[i][j]>mat[i-1][j]){
-                                                return {i,j};
-                                            }
-                                            
-                                        }
-                                        else{
-                                            if(mat[i][j]>-1){
-                                                return {i,j};
-                                            }
-                                        }
-                                    }
-                                }
-                                else{
-                                    if(mat[i][j]>-1){
-                                        if(i-1>=0){
-                                            if(mat[i][j]>mat[i-1][j]){
-                                                return {i,j};
-                                            }
-                                            
-                                        }
-                                        else{
-                                            if(mat[i][j]>-1){
-                                                return {i,j};
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-                else{
-                    if(mat[i][j]>-1){
-                        if(i+1<n){
-                            if(mat[i][j]>mat[i+1][j]){
-                                if(j-1>=0){
-                                    if(mat[i][j]>mat[i][j-1]){
-                                        if(i-1>=0){
-                                            if(mat[i][j]>mat[i-1][j]){
-                                                return {i,j};
-                                            }
-                                            
-                                        }
-                                        else{
-                                            if(mat[i][j]>-1){
-                                                return {i,j};
-                                            }
-                                        }
-                                    }
-                                }
-                                else{
-                                    if(mat[i][j]>-1){
-                                        if(i-1>=0){
-                                            if(mat[i][j]>mat[i-1][j]){
-                                                return {i,j};
-                                            }
-                                            
-                                        }
-                                        else{
-                                            if(mat[i][j]>-1){
-                                                return {i,j};
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                        else{
-                            if(mat[i][j]>-1){
-                                if(j-1>=0){
-                                    if(mat[i][j]>mat[i][j-1]){
-                                        if(i-1>=0){
-                                            if(mat[i][j]>mat[i-1][j]){
-                                                return {i,j};
-                                            }
-                                            
-                                        }
-                                        else{
-                                            if(mat[i][j]>-1){
-                                                return {i,j};
-                                            }
-                                        }
-                                    }
-                                }
-                                else{
-                                    if(mat[i][j]>-1){
-                                        if(i-1>=0){
-                                            if(mat[i][j]>mat[i-1][j]){
-                                                return {i,j};
-                                            }
-                                            
-                                        }
-                                        else{
-                                            if(mat[i][j]>-1){
-                                                return{i,j};
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
+        int low=0;
+        int high=m-1;
+        while(low<=high){
+            int mid=low+(high-low)/2;
+            int m1=find(mat,n,m,mid);
+            int left=mid-1 >=0 ? mat[m1][mid-1]:-1;
+            int right=mid+1<m ? mat[m1][mid+1]:-1;
+            if(mat[m1][mid]>left && mat[m1][mid]>right){
+                return {m1,mid};
+            }
+            else if(mat[m1][mid]<left){
+                high=mid-1;
+            }
+            else{
+                low=mid+1;
             }
         }
         return {0};
